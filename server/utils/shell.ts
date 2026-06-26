@@ -20,8 +20,8 @@ const timeToLogin = 3000
 const timeToCommand = 3000
 const timeToLoginEvent = new events.EventEmitter();
 const timeToCommandEvent = new events.EventEmitter();
-let timeToCommandTimer = () => {}
-let timeToLoginTimer = () => {}
+let timeToCommandTimer: NodeJS.Timeout | undefined
+let timeToLoginTimer: NodeJS.Timeout | undefined
 
 const initSocket = socket => {
   mySocket = socket
@@ -55,7 +55,7 @@ const connectSSH = async (IP, userName, password, remember) => {
   conn.on('ready', () => {
     isReady = true
     // 清除登录超时计时器，触发登录成功事件（即向客户端发送登录成功的响应）
-    clearTimeout(timeToLoginTimer)
+    if (timeToLoginTimer) clearTimeout(timeToLoginTimer)
     timeToLoginEvent.emit('timeToLoginRes')
   });
   // 错误处理
@@ -91,3 +91,4 @@ module.exports = {
   commandSSH: commandSSH,
   initSocket: initSocket
 }
+export {}

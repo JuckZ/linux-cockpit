@@ -1,5 +1,5 @@
 const { ApolloServer, gql } = require('apollo-server-koa');
-const { connectSSH, commandSSH } = require('./shell.js')
+const { connectSSH, commandSSH } = require('./shell')
 const typeDefs = gql`
   input BookInput {
     title: String
@@ -85,3 +85,5 @@ const server = new ApolloServer({ typeDefs, resolvers });
 module.exports = {
   server: server
 }
+
+export {}

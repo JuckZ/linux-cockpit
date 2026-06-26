@@ -15,7 +15,7 @@ const { server } = require('./utils/graphql')
 // 整合socket和Koa
 const serverWithSocket = require('http').createServer(app.callback());
 const io = require('socket.io')(serverWithSocket)
-const { commandSSH, initSocket } = require('./utils/shell.js')
+const { commandSSH, initSocket } = require('./utils/shell')
 
 io.on('connection', (socket) => {
     console.log('++++++++++++++ io connection ++++++++++++++')
@@ -64,3 +64,4 @@ app.use(router.routes()).use(router.allowedMethods())
 serverWithSocket.listen(80)
 server.applyMiddleware({ app })
 console.log(`Server running at port 80`)
+export {}

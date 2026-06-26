@@ -72,3 +72,4 @@ process.stdin.on('readable',()=>{
     myssh.emit('commandSSH',chunk.toString().trim())
   }
 })
+export {}
