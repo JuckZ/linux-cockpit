@@ -78,3 +78,4 @@ server.applyMiddleware({ app })
 // });
 app.listen(80);
 console.log(`Server running at port 80`)
+export {}
